@@ -1,0 +1,32 @@
+ctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мой Hacker UI</title>
+  <style>
+    body{background:#02070a;color:#00ff7f;font-family:monospace;padding:24px}
+    .box{max-width:900px;margin:0 auto}
+    pre{white-space:pre-wrap}
+    .btn{background:#001a12;border:1px solid rgba(0,255,127,0.15);padding:8px 12px;border-radius:6px;color:#00ff7f;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>OFFLINE / ONLINE Hacker UI</h1>
+    <div id="terminal"><pre>[init] ready. Нажми кнопки или введи команду.</pre></div>
+    <div style="margin-top:12px">
+      <button class="btn" onclick="run('scan')">scan</button>
+      <button class="btn" onclick="run('simulate')">simulate</button>
+    </div>
+  </div>
+
+  <script>
+  function append(text){ const t=document.getElementById('terminal'); t.innerHTML += '<pre>'+text+'</pre>'; t.scrollTop = t.scrollHeight; }
+  function run(cmd){
+    append('[exec] '+cmd+' started...');
+    setTimeout(()=> append('[ok] '+cmd+' done.'), 900);
+  }
+  </script>
+</body>
+</html>
